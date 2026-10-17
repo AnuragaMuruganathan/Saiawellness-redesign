@@ -1,0 +1,8 @@
+# Keep CLI uploads (`vercel deploy`) to source only; Vercel installs and builds itself.
+node_modules
+.next
+out
+_originals
+*.tsbuildinfo
+saia-ui-ux-audit.html
+.git

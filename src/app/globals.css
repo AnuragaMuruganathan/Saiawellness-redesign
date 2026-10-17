@@ -1,26 +1,54 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-rose: #b98e81;
+  /* Rose darkened to pass 4.5:1 on cream/white: use for small text and numerals. */
+  --color-clay: #8a6458;
+  --color-blush: #fbded5;
+  --color-peach: #f7bdac;
+  --color-sand: #e7cdc0;
+  --color-cream: #fef6ed;
+  --color-cocoa: #7c5f56;
+  --color-espresso: #3e2f2b;
+  --color-mist: #8f8f8f;
+
+  --font-sans: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-logo: var(--font-raleway), ui-sans-serif, sans-serif;
+  --font-script: var(--font-dancing), cursive;
+
+  --ease-soft: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Heavy uppercase display type: the site's bold voice. Script stays as an accent. */
+@utility display {
+  font-family: var(--font-logo);
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.015em;
+  line-height: 0.92;
+  text-wrap: balance;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cocoa);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
